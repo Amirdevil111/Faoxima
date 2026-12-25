@@ -15,11 +15,7 @@ getent group "$PHP_RUNTIME_GROUP" >/dev/null
 
 mkdir -p "$APP_DIR/cron" "$APP_DIR/cronbot/.runtime" "$APP_DIR/logs"
 
-CURRENT_DBNAME=$(grep '^\$dbname' config.php | awk -F"'" '{print $2}')
-if [ -z "$CURRENT_DBNAME" ]; then
-    echo "[entrypoint] config.php has no database configured — templating from environment..."
-    php "$APP_DIR/docker/php-entrypoint-configure.php"
-fi
+echo "[entrypoint] Skipping automatic config templating; installer will configure the database."
 
 chown -R "$PHP_RUNTIME_USER:$PHP_RUNTIME_GROUP" "$APP_DIR"
 find "$APP_DIR" -path "$APP_DIR/installer" -prune -o -type d -exec chmod 775 {} +
