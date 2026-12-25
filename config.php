@@ -52,6 +52,7 @@ if ($dbname !== '' && $usernamedb !== '' && $dbhost !== '') {
         $pdo = null;
         error_log('PDO connection failed: ' . $e->getMessage());
     }
+}
     
 $APIKEY                     = '';
 $adminnumber                = '';
