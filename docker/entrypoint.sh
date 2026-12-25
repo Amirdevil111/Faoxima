@@ -71,4 +71,6 @@ if command -v cron >/dev/null 2>&1; then
     cron
 fi
 
+touch "$APP_DIR/logs/runtime.log"
+tail -n 50 -F "$APP_DIR/logs/runtime.log" &
 exec "$@"
