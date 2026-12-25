@@ -1,10 +1,12 @@
+
 <?php
 
-$dbname     = getenv('DB_NAME') ?: '';
-$usernamedb = getenv('DB_USER') ?: '';
-$passworddb = getenv('DB_PASSWORD') ?: '';
-$dbhost     = getenv('DB_HOST') ?: '';
-$dbport     = (int)(getenv('DB_PORT') ?: 3306);
+$dbname     = '';
+$usernamedb = '';
+$passworddb = '';
+$dbhost     = '';
+
+$dbport = 3306;
 
 $connect = null;
 $pdo     = null;
@@ -14,13 +16,17 @@ $options = [
     PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
     PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
     PDO::ATTR_EMULATE_PREPARES   => false,
-    PDO::MYSQL_ATTR_INIT_COMMAND =>
-        "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
+    PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci",
 ];
 
 if ($dbname !== '' && $usernamedb !== '' && $dbhost !== '') {
+
+    if (function_exists('mysqli_report')) {
+        @mysqli_report(MYSQLI_REPORT_OFF);
+    }
+
     try {
-        $connect = mysqli_connect(
+        $connect = @mysqli_connect(
             $dbhost,
             $usernamedb,
             $passworddb,
@@ -28,8 +34,10 @@ if ($dbname !== '' && $usernamedb !== '' && $dbhost !== '') {
             $dbport
         );
 
-        if ($connect) {
-            mysqli_set_charset($connect, 'utf8mb4');
+        if ($connect instanceof mysqli) {
+            @mysqli_set_charset($connect, 'utf8mb4');
+        } else {
+            $connect = null;
         }
     } catch (Throwable $e) {
         $connect = null;
@@ -44,7 +52,7 @@ if ($dbname !== '' && $usernamedb !== '' && $dbhost !== '') {
         $pdo = null;
         error_log('PDO connection failed: ' . $e->getMessage());
     }
-
+    
 $APIKEY                     = '';
 $adminnumber                = '';
 $domainhosts                = '';
