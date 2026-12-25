@@ -31,6 +31,8 @@ COPY docker/php/conf.d/faoxima.ini /usr/local/etc/php/conf.d/faoxima.ini
 
 WORKDIR /var/www/faoxima
 
+COPY . .
+
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
