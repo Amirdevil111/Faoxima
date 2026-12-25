@@ -33,6 +33,9 @@ WORKDIR /var/www/faoxima
 
 COPY . .
 
+COPY docker/nginx/render.conf /etc/nginx/conf.d/default.conf
+RUN rm -f /etc/nginx/sites-enabled/default
+
 COPY docker/entrypoint.sh /usr/local/bin/entrypoint.sh
 RUN chmod +x /usr/local/bin/entrypoint.sh
 
